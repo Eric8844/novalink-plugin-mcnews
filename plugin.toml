@@ -1,0 +1,12 @@
+[plugin]
+id = "eric8844.mcnews"
+name = "我的世界更新"
+version = "1.0.1"
+entry = "index.js"
+author = "Eric8844"
+description = "把 Minecraft 官方的版本更新与新闻放到主页右下角：最近三条一眼看完，想看全的点开就是排版好的图文，正文里的截图直接交给启动器的图片查看器。"
+
+[extensions]
+hooks = ["app.startup", "app.routeChanged"]
+ui = ["home.afterCards"]
+services = []
