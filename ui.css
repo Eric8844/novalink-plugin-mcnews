@@ -1,0 +1,753 @@
+/*
+ * 我的世界更新 · 界面样式
+ * 只用启动器自己的变量（--surface / --line / --ink / --accent / --r-* / --ease），
+ * 这样浅色、深色和用户换的主色都会自动跟上来，插件里不写死任何颜色。
+ */
+
+/* ---------------- 主页右下角那张卡 ---------------- */
+
+.mcn-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color .18s var(--ease), background .18s var(--ease);
+}
+
+.mcn-card:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+.mcn-card.no-shot {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mcn-card.no-shot .mcn-shot {
+  display: none;
+}
+
+.mcn-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mcn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mcn-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 620;
+  letter-spacing: .04em;
+  color: var(--ink-2);
+}
+
+.mcn-kicker-t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 一颗会轻轻呼吸的方块草地点，比放图标更轻，也不会抢正文 */
+.mcn-spark {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  animation: mcn-breathe 2.6s var(--ease) infinite;
+}
+
+@keyframes mcn-breathe {
+  0%, 100% { opacity: .85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.mcn-all {
+  flex: none;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+}
+
+.mcn-all:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+  background: var(--accent-soft);
+}
+
+.mcn-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mcn-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  margin: 0 -8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s var(--ease);
+}
+
+.mcn-row:hover {
+  background: var(--surface-3);
+}
+
+.mcn-row:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -2px;
+}
+
+.mcn-row-t {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  transition: color .16s var(--ease);
+}
+
+.mcn-row:hover .mcn-row-t {
+  color: var(--ink);
+}
+
+.mcn-row-m {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* 卡片里这行长字很多，标签退成纯文字，省下来的宽度全给标题 */
+.mcn-row-m .mcn-tag {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  font-size: 10.5px;
+  letter-spacing: .02em;
+}
+
+.mcn-dot {
+  width: 2px;
+  height: 2px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .55;
+}
+
+.mcn-tag {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+
+.mcn-tag[data-kind="release"] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  background: var(--accent-soft);
+}
+
+.mcn-tag[data-kind="snapshot"] {
+  color: var(--ink-2);
+  background: var(--surface-3);
+}
+
+.mcn-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 16px;
+}
+
+.mcn-foot-note {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.mcn-shot {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--surface-3);
+  aspect-ratio: 16 / 10;
+}
+
+.mcn-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: .92;
+  transition: opacity .2s var(--ease), transform .3s var(--ease);
+}
+
+.mcn-card:hover .mcn-shot img {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.mcn-shot.is-empty img,
+.mcn-shot img:not([src]) {
+  visibility: hidden;
+}
+
+/* 骨架：宁可先给个形状，也不要留一块空白 */
+.mcn-skel {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--surface-3) 25%, var(--surface-2) 37%, var(--surface-3) 63%);
+  background-size: 400% 100%;
+  animation: mcn-skel 1.4s ease infinite;
+}
+
+.mcn-skel-tag {
+  width: 34px;
+  height: 14px;
+  border-radius: 999px;
+}
+
+.mcn-skel-t {
+  width: var(--mcn-skel-w, 80%);
+}
+
+.mcn-skel-m {
+  width: 42%;
+  height: 7px;
+}
+
+@keyframes mcn-skel {
+  from { background-position: 100% 50%; }
+  to { background-position: 0 50%; }
+}
+
+.mcn-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 2px 2px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.mcn-empty.is-roomy {
+  padding: 40px 20px 24px;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.mcn-empty b {
+  font-size: 12.5px;
+  font-weight: 620;
+  color: var(--ink-2);
+}
+
+.mcn-retry {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .16s var(--ease), border-color .16s var(--ease);
+}
+
+.mcn-empty.is-roomy .mcn-retry {
+  align-self: center;
+}
+
+.mcn-retry:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+/* ---------------- 浮层 ---------------- */
+
+.mcn-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.mcn-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  background: rgb(26 27 29 / 32%);
+  backdrop-filter: blur(7px) saturate(.96);
+  animation: mcn-scrim-in .24s var(--ease) both;
+}
+
+.mcn-sheet {
+  position: fixed;
+  z-index: 65;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(720px, calc(100vw - 64px));
+  max-height: min(760px, calc(100vh - 72px));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 40px 70px -40px rgb(26 27 29 / 45%), 0 1px 2px rgb(26 27 29 / 5%);
+  transform: translate(-50%, -50%);
+  animation: mcn-sheet-in .3s var(--ease) both;
+  outline: none;
+}
+
+.mcn-layer.is-out .mcn-scrim {
+  animation: mcn-scrim-out .2s var(--ease) both;
+}
+
+.mcn-layer.is-out .mcn-sheet {
+  animation: mcn-sheet-out .2s var(--ease) both;
+}
+
+@keyframes mcn-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mcn-scrim-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes mcn-sheet-in {
+  from { opacity: 0; transform: translate(-50%, -47%) scale(.985); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes mcn-sheet-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -49%) scale(.99); }
+}
+
+.mcn-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 22px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mcn-sheet-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.mcn-sheet-title h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 620;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.mcn-sheet-title p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mcn-sheet-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.mcn-tool {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .16s var(--ease), border-color .16s var(--ease), background .16s var(--ease);
+}
+
+.mcn-tool:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+.mcn-tool.is-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--ink-3);
+}
+
+.mcn-tool:focus-visible,
+.mcn-all:focus-visible,
+.mcn-retry:focus-visible,
+.mcn-btn:focus-visible,
+.mcn-tab:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.mcn-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 22px 4px;
+  scrollbar-gutter: stable;
+}
+
+/* ---------------- 列表 ---------------- */
+
+.mcn-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  padding: 6px 0 8px;
+  background: var(--surface);
+}
+
+.mcn-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color .16s var(--ease), background .16s var(--ease), border-color .16s var(--ease);
+}
+
+.mcn-tab em {
+  font-style: normal;
+  font-size: 10.5px;
+  opacity: .7;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcn-tab:hover {
+  color: var(--ink-2);
+  background: var(--surface-2);
+}
+
+.mcn-tab.is-on {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--line));
+  background: var(--accent-soft);
+}
+
+.mcn-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mcn-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s var(--ease), border-color .16s var(--ease), transform .16s var(--ease);
+}
+
+.mcn-item:hover {
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+
+.mcn-item:active {
+  transform: translateY(1px);
+}
+
+.mcn-item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -1px;
+}
+
+.mcn-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mcn-item-date {
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mcn-item-t {
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.mcn-item-s {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------------- 正文 ---------------- */
+
+.mcn-article {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 6px;
+}
+
+.mcn-doc {
+  padding-top: 4px;
+}
+
+/* 正文里第一张图往往就是封面，单独给它一块版面 */
+.mcn-hero {
+  margin: 6px 0 16px;
+}
+
+.mcn-hero img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+.mcn-doc .md-img {
+  cursor: zoom-in;
+}
+
+.mcn-sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 0 6px;
+  border-top: 1px solid var(--line);
+}
+
+.mcn-foot-acts {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.mcn-btn {
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .16s var(--ease), border-color .16s var(--ease), background .16s var(--ease);
+}
+
+.mcn-btn:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+  background: var(--accent-soft);
+}
+
+.mcn-fail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 56px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.mcn-fail b {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--ink-2);
+}
+
+.mcn-fail .mcn-retry {
+  align-self: center;
+  margin-top: 2px;
+}
+
+.mcn-doc-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.mcn-skel-hero {
+  width: 100%;
+  height: 160px;
+  border-radius: var(--r-md);
+  background: linear-gradient(90deg, var(--surface-3) 25%, var(--surface-2) 37%, var(--surface-3) 63%);
+  background-size: 400% 100%;
+  animation: mcn-skel 1.4s ease infinite;
+}
+
+.mcn-skel-line {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--surface-3) 25%, var(--surface-2) 37%, var(--surface-3) 63%);
+  background-size: 400% 100%;
+  animation: mcn-skel 1.4s ease infinite;
+}
+
+/* 浮层打开时按住底下的页面，滚轮和触摸都不会传到背后 */
+html.mcn-lock,
+html.mcn-lock body {
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .mcn-card {
+    grid-template-columns: minmax(0, 1fr) 128px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mcn-sheet {
+    width: calc(100vw - 24px);
+    height: calc(100vh - 28px);
+    border-radius: 16px;
+  }
+
+  .mcn-sheet-head,
+  .mcn-sheet-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .mcn-card,
+  .mcn-card.no-shot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mcn-shot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcn-spark,
+  .mcn-skel,
+  .mcn-skel-hero,
+  .mcn-skel-line,
+  .mcn-scrim,
+  .mcn-sheet {
+    animation: none !important;
+  }
+
+  .mcn-card,
+  .mcn-row,
+  .mcn-item,
+  .mcn-tool,
+  .mcn-btn,
+  .mcn-all,
+  .mcn-retry,
+  .mcn-tab {
+    transition: none !important;
+  }
+}
